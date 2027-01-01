@@ -161,3 +161,13 @@ document.addEventListener('pointerup', ({ target }) => {
   const button = target.closest('.button');
   if (button) wobble(button, 0.18);
 });
+
+// "처음으로"는 브라우저의 뒤로가기처럼 움직여. 돌아갈 곳이 없으면(주소로 바로 들어온 경우) 버튼에 적힌 주소로 가.
+// 이 탭에서 처음 연 페이지라고 표시해 두면, 다른 데 갔다가 돌아온 뒤에도 알 수 있어.
+if (history.length === 1) history.replaceState({ first: true }, '');
+document.querySelector('.home').addEventListener('click', (event) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;   // 새 탭으로 열기는 그대로
+  if (history.state?.first) return;
+  event.preventDefault();
+  history.back();
+});
