@@ -1,4 +1,4 @@
-@import url("fonts/fonts.css?v=1");
+@import url("fonts/fonts.css?v=2");
 
 /* ---------- 색깔 (여기만 바꾸면 전체 색이 바뀜) ---------- */
 :root {
@@ -113,6 +113,28 @@ nav a {
 nav a:hover { background: #45230f; }
 svg { width: 30px; fill: currentColor; }
 svg.wide { width: 44px; }
+
+/* ---------- 맨 끝: 서서히 까매지기 (진하기는 script.js가 정함) ---------- */
+.end { display: grid; place-items: end center; height: 150vh; height: 150svh; }
+.end::before {
+  content: "";
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  background: #000;
+  opacity: var(--dark, 0);
+  pointer-events: none;
+}
+.end p {
+  position: relative;
+  z-index: 2;
+  padding: 0 20px 42vh;
+  padding-bottom: 42svh;
+  color: #b8aca0;
+  font-size: 20px;
+  text-align: center;
+  opacity: var(--words, 0);
+}
 
 /* ---------- 컴퓨터처럼 넓은 화면 ---------- */
 @media (min-width: 800px) {
