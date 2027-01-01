@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VRocket | 프로필별 VRChat 런처</title>
+  <meta name="description" content="프로필마다 실행 옵션과 인게임 설정을 따로 쓰는 Windows용 VRChat 런처입니다.">
+  <meta name="theme-color" content="#131318">
+  <link rel="canonical" href="https://roshikey.com/projects/vrocket/">
+
+  <!-- 디스코드 등에 링크를 올렸을 때 뜨는 내용 -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VRocket">
+  <meta property="og:title" content="VRocket">
+  <meta property="og:description" content="프로필마다 실행 옵션과 인게임 설정을 따로 쓰는 Windows용 VRChat 런처입니다.">
+  <meta property="og:url" content="https://roshikey.com/projects/vrocket/">
+  <meta property="og:image" content="https://roshikey.com/projects/vrocket/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VRocket 런처 창">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="images/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
+  <link rel="stylesheet" href="style.css?v=1">
+  <script src="script.js?v=1" defer></script>
+</head>
+<body>
+  <!-- 런처 화면은 사진이 아니라 VRocket의 크기와 색 그대로 그린 거야. (모양은 style.css의 "런처 화면") -->
+  <header class="hero">
+    <img class="brand" src="images/logo.svg" width="112" height="56" alt="VRocket">
+    <h1>프로필마다 다르게 켜는 VRChat</h1>
+    <p class="lead">프로필마다 실행 옵션과 인게임 설정을 따로 쓰는 Windows용 VRChat 런처입니다.</p>
+    <!-- 주소는 script.js가 최신 설치 파일로 바꿔 줘. 못 찾으면 이 릴리스 페이지가 열려. -->
+    <a class="button" data-download href="https://github.com/roshikeymusica/vrocket-releases/releases/latest">Windows용 다운로드</a>
+    <p class="facts">약 1MB · 한국어, English, 日本語</p>
+    <div class="stage">
+        <div class="shot wide" role="group" aria-label="VRocket 런처 창">
+          <div class="window">
+            <div class="list">
+              <i class="logo"></i>
+              <p class="search" aria-hidden="true">프로필 검색</p>
+              <button type="button" data-profile="메인" aria-pressed="true"><b class="face" aria-hidden="true">메</b><span>메인</span></button>
+              <button type="button" data-profile="녹화용" aria-pressed="false" class="running"><b class="face" aria-hidden="true">녹</b><span>녹화용</span></button>
+              <button type="button" data-profile="테스트" aria-pressed="false"><b class="face" aria-hidden="true">테</b><span>테스트</span></button>
+              <i class="add"></i>
+            </div>
+            <i class="controls"></i>
+            <div class="profile">
+              <p class="name"><b class="face" aria-hidden="true" data-show="letter">메</b><span data-show="name">메인</span><i class="pencil"></i></p>
+              <dl>
+                <div class="num"><dt>프로필 번호</dt><dd data-show="num">0</dd></div>
+                <div class="mode"><dt>화면 모드</dt><dd data-show="mode">창 모드</dd></div>
+                <div class="width"><dt>가로 해상도</dt><dd data-show="width">1280</dd></div>
+                <div class="height"><dt>세로 해상도</dt><dd data-show="height">720</dd></div>
+                <div class="fps"><dt>FPS 제한</dt><dd data-show="fps">144</dd></div>
+                <div class="monitor"><dt>모니터 번호</dt><dd data-show="monitor">1</dd></div>
+                <div class="extra"><dt>추가 옵션</dt><dd data-show="extra"></dd></div>
+              </dl>
+              <p class="blocked">다른 VRChat을 모두 종료해야 VR로 실행할 수 있습니다.</p>
+              <p class="launch"><i class="pc"></i><i class="vr off"></i><span>실행 중</span></p>
+            </div>
+          </div>
+        </div>
+      <p class="hint">왼쪽 목록에서 다른 프로필을 눌러 보세요.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="cell big">
+      <h2>인게임 설정도 프로필마다 따로</h2>
+      <p>실행할 때 그 프로필의 설정을 불러오고, 종료하면 다시 저장합니다.</p>
+        <div class="shot wide" role="img" aria-label="프로필을 우클릭한 메뉴. 설정 자동 저장 및 불러오기가 켜져 있습니다.">
+          <div class="window">
+            <div class="list">
+              <i class="logo"></i>
+              <p class="search" aria-hidden="true">프로필 검색</p>
+              <div class="on"><b class="face">메</b><span>메인</span></div>
+              <div><b class="face">녹</b><span>녹화용</span></div>
+              <div><b class="face">테</b><span>테스트</span></div>
+              <i class="add"></i>
+            </div>
+            <i class="controls"></i>
+            <div class="profile">
+              <p class="name"><b class="face" aria-hidden="true">메</b><span>메인</span><i class="pencil"></i></p>
+              <dl>
+                <div class="num"><dt>프로필 번호</dt><dd>0</dd></div>
+                <div class="mode"><dt>화면 모드</dt><dd>창 모드</dd></div>
+                <div class="width"><dt>가로 해상도</dt><dd>1280</dd></div>
+                <div class="height"><dt>세로 해상도</dt><dd>720</dd></div>
+                <div class="fps"><dt>FPS 제한</dt><dd>144</dd></div>
+                <div class="monitor"><dt>모니터 번호</dt><dd>1</dd></div>
+                <div class="extra"><dt>추가 옵션</dt><dd></dd></div>
+              </dl>
+              <p class="launch"><i class="pc"></i><i class="vr"></i><span>실행 중</span></p>
+            </div>
+            <ul class="menu">
+              <li>이름 변경</li><li>아이콘 변경</li><li>설정 저장</li><li>설정 불러오기</li>
+              <li class="checked">설정 자동 저장 및 불러오기</li>
+              <li>저장된 설정 내보내기</li><li class="danger">저장된 설정 삭제</li><li class="danger">프로필 삭제</li>
+            </ul>
+          </div>
+        </div>
+    </section>
+
+    <section class="cell small">
+      <h2>초대 링크도 원하는 프로필로</h2>
+      <p>웹사이트에서 누른 VRChat 초대 링크를 원하는 프로필로 엽니다.</p>
+      <div class="shot tall" role="img" aria-label="초대 링크를 열 프로필을 고르는 창">
+          <div class="tray">
+            <p class="top"><i class="logo"></i>초대 링크를 열 프로필<i class="close"></i></p>
+            <p class="search">프로필 검색</p>
+            <ul>
+              <li><b class="face">메</b><span>메인</span><i class="go pc"></i><i class="go vr"></i></li>
+              <li><b class="face">녹</b><span>녹화용</span><i class="go pc"></i><i class="go vr"></i></li>
+              <li><b class="face">테</b><span>테스트</span><i class="go pc"></i><i class="go vr"></i></li>
+              <li><b class="face">V</b><span>VR 전용</span><i class="go pc"></i><i class="go vr"></i></li>
+              <li><b class="face">공</b><span>공연용</span><i class="go pc"></i><i class="go vr"></i></li>
+            </ul>
+          </div>
+      </div>
+    </section>
+
+    <section class="cell small">
+      <h2>창을 열지 않고 바로 실행</h2>
+      <p>창을 닫아도 트레이에 남아, 프로필을 바로 검색하고 실행할 수 있습니다.</p>
+      <div class="shot tall" role="img" aria-label="프로필마다 실행 버튼이 있는 트레이 메뉴">
+          <div class="tray">
+            <p class="top center"><i class="logo"></i><b class="quit">런처 종료</b></p>
+            <p class="search">프로필 검색</p>
+            <ul class="vr-blocked">
+              <li><b class="face">메</b><span>메인</span><i class="go pc"></i><i class="go vr"></i></li>
+              <li class="running"><b class="face">녹</b><span>녹화용</span><i class="go pc"></i><i class="go vr"></i></li>
+              <li><b class="face">테</b><span>테스트</span><i class="go pc"></i><i class="go vr"></i></li>
+              <li><b class="face">V</b><span>VR 전용</span><i class="go pc"></i><i class="go vr"></i></li>
+              <li><b class="face">공</b><span>공연용</span><i class="go pc"></i><i class="go vr"></i></li>
+            </ul>
+          </div>
+      </div>
+    </section>
+
+    <section class="cell big">
+      <h2>헤드셋을 벗지 않아도 됩니다</h2>
+      <p>헤드셋을 쓴 채로 SteamVR 대시보드에서 프로필을 실행합니다.</p>
+      <div class="shot" role="img" aria-label="SteamVR 대시보드의 VRocket 탭. 프로필마다 큰 실행 버튼이 있습니다.">
+          <div class="steamvr">
+            <p class="top"><i class="logo"></i></p>
+            <ul>
+              <li><b class="face">메</b><span>메인</span><i class="go pc"></i><i class="go vr"></i></li>
+              <li><b class="face">녹</b><span>녹화용</span><i class="go pc"></i><i class="go vr"></i></li>
+              <li><b class="face">테</b><span>테스트</span><i class="go pc"></i><i class="go vr"></i></li>
+              <li><b class="face">V</b><span>VR 전용</span><i class="go pc"></i><i class="go vr"></i></li>
+              <li><b class="face">공</b><span>공연용</span><i class="go pc"></i><i class="go vr"></i></li>
+              <li><b class="face">친</b><span>친구용</span><i class="go pc"></i><i class="go vr"></i></li>
+            </ul>
+          </div>
+      </div>
+    </section>
+
+    <section class="cell full">
+      <div>
+        <h2>이전 설정으로 되돌리기</h2>
+        <p>인게임 설정을 덮어쓰기 전에 백업합니다. 최근 20개 중에서 골라 되돌릴 수 있습니다.</p>
+      </div>
+      <div class="shot" role="img" aria-label="되돌릴 백업을 날짜별로 고르는 창">
+          <div class="backups">
+            <h3>인게임 설정 백업</h3>
+            <p>되돌릴 백업을 선택해 주세요. 최근 20개까지 보관합니다.</p>
+            <ul>
+              <li>2026-12-31 21:04<small>‘녹화용’ 설정을 불러오기 전의 VRChat 설정</small></li>
+              <li>2026-12-31 18:30<small>되돌리기 전의 ‘메인’ 설정</small></li>
+              <li>2026-12-30 23:12<small>삭제한 프로필 ‘연습용’의 설정</small></li>
+              <li>2026-12-28 20:45<small>‘메인’에서 삭제한 설정</small></li>
+            </ul>
+          </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="pair">
+      <a class="button" data-download href="https://github.com/roshikeymusica/vrocket-releases/releases/latest">다운로드</a>
+      <a class="button" href="https://github.com/roshikeymusica/vrocket-releases">GitHub</a>
+    </div>
+    <p>VRChat의 공식 프로그램이 아닙니다. VRChat은 VRChat Inc.의 상표입니다.</p>
+  </footer>
+</body>
+</html>
