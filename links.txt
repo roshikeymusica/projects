@@ -16,4 +16,4 @@ VRocket | https://github.com/roshikeymusica/vrocket-releases | 프로필별 VRCh
 
 [함께하는 것]
 RAMOVER Company | https://vrchat.com/home/world/wrld_b8234717-ec24-43d9-9acb-d8a4e4b5fd04 | VRChat 이상현상 탐사 게임
-leVerAge | | VRChat 바 그룹
+leVerAge | https://roshikey.com/projects/leverage | VRChat 바 그룹
