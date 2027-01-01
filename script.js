@@ -135,7 +135,7 @@ const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const speech = document.querySelector('.speech');
 let speechTimer;
 potatoBody.addEventListener('click', () => {
-  speech.textContent = "I'm a potato!";
+  speech.textContent = "AI slop?";
   clearTimeout(speechTimer);
   speechTimer = setTimeout(() => (speech.textContent = ''), 2000);
 });
