@@ -10,17 +10,9 @@
 # ===============================================
 
 [내 개인 프로젝트]
-VRocket | https://github.com/roshikeymusica/vrocket-releases | 프로필별 VRChat 런처
-Nightshift | | 폰에서 파이썬 스크립트 돌리는 앱
-나래 눈 트래커 | | VRChat용 눈 추적 프로그램
-VRChat 디스코드 상태 표시 | | 지금 있는 인스턴스 보여주기
-VectorCanvas | | 아이콘·로고용 벡터 편집기
+roshikeymusica.github.io | https://github.com/roshikeymusica/roshikeymusica.github.io | 이 페이지의 메인 페이지
 Unity Auto Backup | https://github.com/roshikeymusica/UnityAutoBackup | Unity 프로젝트 자동 백업
-SqueakyPunch | https://github.com/roshikeymusica/SqueakyPunch | 때리면 삑삑 소리 나는 기믹
-VRCNext 한국어 포크 | https://github.com/roshikeymusica/VRCNextKoreanFork | VRCNext 한국어 번역
-SteamVR Watcher | | SteamVR 켤 때 프로그램 정리
-그룹 인스턴스 알림 봇 | | 인스턴스가 열리면 디스코드 알림
-YouTubeSearchTool | | VR용 유튜브 검색 키보드
+VRocket | https://github.com/roshikeymusica/vrocket-releases | 프로필별 VRChat 런처
 
 [함께하는 것]
 RAMOVER Company | https://vrchat.com/home/world/wrld_b8234717-ec24-43d9-9acb-d8a4e4b5fd04 | VRChat 이상현상 탐사 게임
