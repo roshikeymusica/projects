@@ -35,3 +35,7 @@ Group+ 인스턴스로 입장
 [링크]
 그룹 | https://vrc.group/LVRG.0600
 디스코드 | https://discord.gg/qHZSwUnPbU
+
+# 맨 아래까지 내리면 까만 화면에 나오는 말. 지우면 까매지는 부분도 통째로 사라져.
+[맨 끝 문구]
+...도와줘

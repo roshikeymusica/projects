@@ -67,6 +67,26 @@ function show(get) {
       link.hidden = false;
     }
   }
+
+  showEnd(get('맨 끝 문구').map((line) => line.join(' | ')).join(' '));
+}
+
+// 맨 아래 링크를 지나 더 내리면 서서히 까매지고, 끝에 닿을 때 문구가 나타나.
+const end = $('.end');
+function darken() {
+  const { top, height } = end.getBoundingClientRect();
+  const progress = (innerHeight - top) / height;      // 0: 막 지나침, 1: 맨 끝
+  const between = (from, to) => Math.min(1, Math.max(0, (progress - from) / (to - from)));
+  end.style.setProperty('--dark', between(0, 0.65));
+  end.style.setProperty('--words', between(0.85, 0.99));
+}
+function showEnd(words) {
+  if (!words) return;
+  end.firstElementChild.textContent = words;
+  end.hidden = false;
+  addEventListener('scroll', darken, { passive: true });
+  addEventListener('resize', darken);
+  darken();
 }
 
 fetch('info.txt', { cache: 'no-cache' })
