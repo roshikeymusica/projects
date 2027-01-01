@@ -1,0 +1,135 @@
+@import url("fonts/fonts.css?v=1");
+
+/* ---------- 색깔 (여기만 바꾸면 전체 색이 바뀜) ---------- */
+:root {
+  color-scheme: dark;
+  --night: #090706;      /* 바탕 */
+  --wood: #2a1408;       /* 시간과 입장 방법 바탕 */
+  --line: #6b3c1c;       /* 구분선 */
+  --text: #f6ece0;       /* 글자 */
+  --lamp: #ffc46b;       /* 작은 제목, 아이콘 */
+  --neon: #ffb21a;       /* 버튼 */
+  --page: min(1160px, 100% - 40px);
+}
+
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  overflow-x: hidden;
+  color: var(--text);
+  background: var(--night);
+  font: 17px/1.7 "Plex KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; -webkit-tap-highlight-color: transparent; }
+a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* ---------- 첫 화면 ---------- */
+h1 {                         /* 이름은 사진 속 간판으로 보이니까 글자는 화면 낭독기용 */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.hero picture { position: relative; display: block; }
+.hero img { width: 100%; }
+.hero picture::after {       /* 사진 아래쪽을 바탕색으로 이어 주기 */
+  content: "";
+  position: absolute;
+  inset: 55% 0 -1px;
+  background: linear-gradient(transparent, #090706a6 50%, var(--night));
+}
+.lead { position: relative; width: var(--page); min-height: 166px; margin: -110px auto 0; }
+.tagline {
+  font-size: clamp(27px, 7vw, 46px);
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+  text-shadow: 0 2px 18px #000;
+}
+.join {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 54px;
+  margin-top: 24px;
+  padding: 12px 30px;
+  color: #1d1000;
+  font-weight: 700;
+  text-decoration: none;
+  background: var(--neon);
+  border-radius: 4px;
+  transition: background .2s;
+}
+.join:hover { background: #ffc750; }
+
+/* ---------- 소개 ---------- */
+.about { display: grid; gap: 32px; width: var(--page); margin: 84px auto 0; }
+.about img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 45%; }
+.about p + p { margin-top: 1.2em; }
+
+/* ---------- 여는 시간, 입장 방법 ---------- */
+.info {
+  display: grid;
+  gap: 44px;
+  margin-top: 84px;
+  padding: 60px max(20px, (100% - 1160px) / 2);
+  background: var(--wood);
+}
+h2 { color: var(--lamp); font-size: 18px; font-weight: 700; }
+.time { font-size: clamp(40px, 13vw, 100px); font-weight: 700; line-height: 1.15; letter-spacing: -.03em; }
+.time + p { margin-top: 10px; }
+.hours h2:not(:first-child) { margin-top: 32px; }
+ul { padding: 0; list-style: none; }
+li { padding: 16px 0; border-bottom: 1px solid var(--line); }
+li b { display: block; font-size: 20px; }
+
+/* ---------- 맨 아래 ---------- */
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: var(--page);
+  margin: auto;
+  padding: 52px 0;
+}
+footer img { width: 150px; }
+nav { display: flex; gap: 14px; }
+nav a {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  color: var(--lamp);
+  background: var(--wood);
+  border-radius: 4px;
+  transition: background .2s;
+}
+nav a:hover { background: #45230f; }
+svg { width: 30px; fill: currentColor; }
+svg.wide { width: 44px; }
+
+/* ---------- 컴퓨터처럼 넓은 화면 ---------- */
+@media (min-width: 800px) {
+  .hero img { height: min(92vh, 62vw); object-fit: cover; object-position: 50% 0; }
+  .lead { display: flex; align-items: end; justify-content: space-between; gap: 40px; min-height: 0; height: 150px; margin-top: -210px; }
+  .join { margin: 0; }
+  .about { grid-template-columns: 5fr 6fr; align-items: center; gap: 72px; margin-top: 120px; font-size: 19px; }
+  .info { grid-template-columns: 6fr 5fr; gap: 72px; }
+  .info > :only-child, .info > [hidden] + section { grid-column: 1 / -1; }
+  .time { font-size: clamp(44px, 7vw, 88px); }
+}
+
+/* ---------- 움직임: 처음 한 번만 간판 불이 천천히 켜지기 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero img { animation: light 2.4s ease-out both; }
+  @keyframes light { from { opacity: .25; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
