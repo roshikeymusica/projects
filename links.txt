@@ -14,6 +14,7 @@ roshikeymusica.github.io | https://github.com/roshikeymusica/roshikeymusica.gith
 Unity Auto Backup | https://github.com/roshikeymusica/UnityAutoBackup | Unity 프로젝트 자동 백업
 VRocket | https://roshikey.com/projects/vrocket | 프로필별 VRChat 런처
 Drive | https://roshikey.com/drive | Claude Code 실험작
+Bedxit | https://github.com/roshikeymusica/Bedxit | 걸어야 꺼지는 안드로이드 알람 앱
 
 [함께하는 것]
 leVerAge | https://roshikey.com/projects/leverage | VRChat 바 그룹
